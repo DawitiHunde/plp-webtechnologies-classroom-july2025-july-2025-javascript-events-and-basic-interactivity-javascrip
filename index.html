@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Interactive Web Page Assignment</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header class="container">
+		<h1>Interactive Web Page</h1>
+		<button id="themeToggle" aria-pressed="false" class="btn">🌞 Light / 🌙 Dark</button>
+	</header>
+
+	<main class="container">
+		<section id="intro" class="card">
+			<h2>Welcome</h2>
+			<p>Explore event handling, interactive UI components, and custom form validation.</p>
+			<button id="helloBtn" class="btn">Say Hello</button>
+			<p id="helloMsg" class="muted" role="status" aria-live="polite"></p>
+		</section>
+
+		<section id="counterSection" class="card">
+			<h2>Counter</h2>
+			<div class="counter">
+				<button id="decrement" class="btn" aria-label="Decrease">−</button>
+				<span id="count" aria-live="polite" aria-atomic="true">0</span>
+				<button id="increment" class="btn" aria-label="Increase">+</button>
+				<button id="reset" class="btn btn-secondary">Reset</button>
+			</div>
+		</section>
+
+		<section id="faqSection" class="card">
+			<h2>FAQ (Collapsible)</h2>
+			<div class="faq">
+				<button class="faq-q" aria-expanded="false">What is this assignment about?</button>
+				<div class="faq-a" hidden>
+					<p>Building interactive web pages using JavaScript events and DOM manipulation.</p>
+				</div>
+
+				<button class="faq-q" aria-expanded="false">Do I need a framework?</button>
+				<div class="faq-a" hidden>
+					<p>No framework required—vanilla JavaScript only.</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="tabsSection" class="card">
+			<h2>Tabbed Interface</h2>
+			<div class="tabs" role="tablist">
+				<button role="tab" aria-selected="true" aria-controls="tab1" id="tabBtn1" class="tab-btn">Tab 1</button>
+				<button role="tab" aria-selected="false" aria-controls="tab2" id="tabBtn2" class="tab-btn">Tab 2</button>
+				<button role="tab" aria-selected="false" aria-controls="tab3" id="tabBtn3" class="tab-btn">Tab 3</button>
+			</div>
+			<div id="tab1" role="tabpanel" aria-labelledby="tabBtn1" class="tab-panel">Content for tab one.</div>
+			<div id="tab2" role="tabpanel" aria-labelledby="tabBtn2" class="tab-panel" hidden>Content for tab two.</div>
+			<div id="tab3" role="tabpanel" aria-labelledby="tabBtn3" class="tab-panel" hidden>Content for tab three.</div>
+		</section>
+
+		<section id="dropdownSection" class="card">
+			<h2>Dropdown Menu</h2>
+			<div class="dropdown">
+				<button id="dropdownToggle" aria-expanded="false" aria-haspopup="listbox" class="btn">Open Menu ▾</button>
+				<ul id="dropdownMenu" class="menu" role="listbox" hidden>
+					<li role="option" tabindex="0">Profile</li>
+					<li role="option" tabindex="0">Settings</li>
+					<li role="option" tabindex="0">Logout</li>
+				</ul>
+			</div>
+			<p id="dropdownSelection" class="muted" aria-live="polite"></p>
+		</section>
+
+		<section id="formSection" class="card">
+			<h2>Sign Up Form</h2>
+			<form id="signupForm" novalidate>
+				<div class="form-row">
+					<label for="name">Name</label>
+					<input type="text" id="name" name="name" placeholder="Jane Doe" />
+					<small class="error" id="nameError"></small>
+				</div>
+
+				<div class="form-row">
+					<label for="email">Email</label>
+					<input type="email" id="email" name="email" placeholder="jane@example.com" />
+					<small class="error" id="emailError"></small>
+				</div>
+
+				<div class="form-row">
+					<label for="password">Password</label>
+					<input type="password" id="password" name="password" placeholder="At least 8 characters" />
+					<small class="error" id="passwordError"></small>
+				</div>
+
+				<div class="form-row">
+					<label for="confirmPassword">Confirm Password</label>
+					<input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" />
+					<small class="error" id="confirmPasswordError"></small>
+				</div>
+
+				<div class="form-row">
+					<label for="terms">
+						<input type="checkbox" id="terms" name="terms" /> I agree to the terms
+					</label>
+					<small class="error" id="termsError"></small>
+				</div>
+
+				<button type="submit" class="btn btn-primary">Create Account</button>
+				<p id="formSuccess" class="success" role="status" aria-live="polite"></p>
+			</form>
+		</section>
+	</main>
+
+	<footer class="container muted">
+		<p>Built with vanilla JavaScript. Try interacting with everything!</p>
+	</footer>
+
+	<script src="script.js"></script>
+</body>
+</html>
